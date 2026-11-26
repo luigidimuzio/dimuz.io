@@ -1,226 +1,306 @@
 ---
+import { Image } from "astro:assets";
+import macbookMemoji from "../assets/memoji-macbook.png";
 import MainLayout from "../layouts/MainLayout.astro";
-import Sidebar from "../components/Sidebar.astro";
-import Widget from "../components/Widget.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
 import Arrow from "../components/Arrow.astro";
-import RatingStars from "../components/RatingStars.astro";
-import WebIcon from "../components/WebIcon.astro";
-import Badge from "../components/Badge.astro";
-import SectionHeader from "../components/SectionHeader.astro";
 ---
 
-<MainLayout title="Luigi Di Muzio — Product Manager & Indie Maker">
-  <div class="page max-w-[840px]">
-    <Sidebar />
-
-    <main class="grid-area">
-      <SectionHeader title="Currently Building 👇" align="center" />
-
-      <section class="widget-section">
-        <SectionHeader title="DalSegno" align="left">
-          <Badge text="Now in Private Beta" variant="amber" />
-        </SectionHeader>
-        <div class="bento-grid">
-          <!-- App description -->
-          <Widget colSpan={2} rowSpan={1}>
-            <div class="flex flex-col gap-2">
-              <div class="flex items-center gap-2">
-                <img
-                  src="/dslogo.jpg"
-                  alt="DalSegno icon"
-                  width="24"
-                  height="24"
-                />
-                <div class="text-md font-semibold text-muted">DalSegno</div>
-              </div>
-              <div>
-                <p class="text-sm text-subtle">
-                  DalSegno is a platform for music teachers, a unified place to
-                  manage their schedule, students, lessons and homeworks.
-                </p>
-              </div>
-            </div>
-          </Widget>
-
-          <!-- Early Adopters -->
-          <Widget>
-            <div class="flex flex-col items-center justify-center h-full gap-1">
-              <div class="text-[10px] font-medium text-muted uppercase">
-                Teachers in the beta
-              </div>
-              <h4 class="text-2xl font-bold">5</h4>
-              <div class="text-xs text-subtle">with 170 students in total</div>
-            </div>
-          </Widget>
-
-          <!-- App Store Rating -->
-          <Widget>
-            <div class="flex flex-col items-center justify-center h-full gap-1">
-              <div class="text-[10px] font-medium text-muted uppercase">
-                Lessons managed
-              </div>
-              <h4 class="text-2xl font-bold">2500+</h4>
-              <div class="text-xs text-subtle">in the first 6 months</div>
-            </div>
-          </Widget>
-        </div>
-      </section>
-
-      <section class="widget-section">
-        <SectionHeader title="Pointerly" align="left">
-          <Badge text="Live on the Mac App Store" variant="emerald" />
-        </SectionHeader>
-        <div class="bento-grid">
-          <!-- App description -->
-          <Widget colSpan={2} rowSpan={1} href="https://pointerly.app">
-            <div class="flex flex-col gap-2">
-              <div class="flex items-center gap-2">
-                <img
-                  src="/pointerly-logo.svg"
-                  alt="Pointerly icon"
-                  width="24"
-                  height="24"
-                />
-                <div class="text-md font-semibold text-muted">Pointerly</div>
-              </div>
-              <div>
-                <p class="text-sm text-subtle">
-                  Pointerly is a macOS utility that enhances your presentations
-                  by adding a laser pointer, spotlight, and other visual aids to
-                  your cursor.
-                </p>
-              </div>
-            </div>
-          </Widget>
-
-          <!-- Comet animation -->
-          <Widget colSpan={2} rowSpan={1} flush>
-            <div class="media-fill">
-              <img
-                src="/comet.gif"
-                alt="Pointerly comet highlighter style in action"
-                loading="lazy"
-              />
-            </div>
-          </Widget>
-
-          <!-- Spotlight animation -->
-          <Widget colSpan={1} rowSpan={1} flush>
-            <div class="media-fill">
-              <img
-                src="/raffaello.gif"
-                alt="Pointerly spotlight highlighting in action on macOS"
-                loading="lazy"
-              />
-            </div>
-          </Widget>
-
-          <!-- Tagline -->
-          <Widget colSpan={1} rowSpan={1}>
-            <div class="flex gap-4 items-center">
-              <div>
-                <p class="text-md text-muted">
-                  Point. Highlight. Guide your audience.
-                </p>
-              </div>
-            </div>
-          </Widget>
-
-          <!-- App Store Rating -->
-          <Widget>
-            <div class="flex flex-col items-center justify-center h-full gap-1">
-              <div class="text-[10px] font-medium text-muted uppercase">
-                25 ratings
-              </div>
-              <h4 class="text-2xl font-bold">4.6</h4>
-              <RatingStars rating={4.6} size={12} />
-            </div>
-          </Widget>
-
-          <!-- App Store Link -->
-          <Widget
-            href="https://apps.apple.com/app/pointerly/id6741108220"
-            flush
-          >
-            <div class="flex flex-col justify-start h-full p-6 gap-2">
-              <div class="">
-                <img
-                  src="/appstore-icon.png"
-                  alt="AppStore Icon"
-                  width="24"
-                  height="24"
-                />
-              </div>
-              <div class="identity-content flex flex-col gap-1">
-                <div class="flex gap-2 items-start">
-                  <h4 class="identity-headline">View on the App Store</h4>
-                  <Arrow size={16} />
-                </div>
-                <p class="identity-caption">apps.apple.com</p>
-              </div>
-            </div>
-          </Widget>
-        </div>
-        <div class="section-footer">
-          <div class="footer-links">
-            <a href="https://pointerly.app" target="_blank" class="footer-link">
-              Check the Website <Arrow size={10} />
-            </a>
-            <a
-              href="https://pointerly.app/build-in-public"
-              target="_blank"
-              class="footer-link"
-            >
-              Read the Product Log <Arrow size={10} />
-            </a>
+<MainLayout
+  title="Luigi Di Muzio"
+  description="Luigi Di Muzio"
+>
+  <main class="card-page">
+    <div class="card-container">
+      <!-- Header -->
+      <header class="card-header">
+        <div class="identity">
+          <div class="avatar">
+            <Image
+              src={macbookMemoji}
+              alt="Luigi Di Muzio"
+              width={88}
+              height={88}
+              class="avatar-img"
+            />
           </div>
+          <h1 class="name">Luigi Di Muzio</h1>
+        </div>
+        <ThemeToggle />
+      </header>
+
+      <!-- Projects -->
+      <section class="projects">
+        <h2 class="section-title">Building</h2>
+
+        <div class="project-list">
+          <a
+            href="https://dalsegno.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-row project-row--link"
+          >
+            <div class="project-icon project-icon--flush">
+              <img src="/dslogo.jpg" alt="DalSegno" width="32" height="32" />
+            </div>
+            <div class="project-body">
+              <div class="project-head">
+                <span class="project-name">DalSegno</span>
+                <span class="project-meta">Private beta</span>
+              </div>
+              <p class="project-desc">
+                Scheduling, students, and lessons for music teachers.
+              </p>
+            </div>
+            <span class="project-arrow">
+              <Arrow size={14} />
+            </span>
+          </a>
+
+          <a
+            href="https://pointerly.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-row project-row--link"
+          >
+            <div class="project-icon">
+              <img
+                src="/pointerly-logo.svg"
+                alt="Pointerly"
+                width="20"
+                height="20"
+              />
+            </div>
+            <div class="project-body">
+              <div class="project-head">
+                <span class="project-name">Pointerly</span>
+                <span class="project-meta">macOS</span>
+              </div>
+              <p class="project-desc">
+                Point. Highlight. Guide your audience.
+              </p>
+            </div>
+            <span class="project-arrow">
+              <Arrow size={14} />
+            </span>
+          </a>
         </div>
       </section>
 
-      <!-- ═══ Skills & Extras ═══ -->
-      <section class="widget-section">
-        <SectionHeader title="Expertise" align="center" />
-        <div class="bento-grid">
-          <Widget title="Product Skills" colSpan={2}>
-            <div class="skill-tags">
-              <span class="tag">Product Strategy</span>
-              <span class="tag">Product Discovery</span>
-              <span class="tag">A/B Testing</span>
-              <span class="tag">Product Analytics</span>
-              <span class="tag">Data Analysis</span>
-              <span class="tag">SQL</span>
-            </div>
-          </Widget>
-
-          <Widget title="Builder Skills" colSpan={2}>
-            <div class="skill-tags">
-              <span class="tag">Swift</span>
-              <span class="tag">SwiftUI</span>
-              <span class="tag">Next.js</span>
-              <span class="tag">Figma</span>
-              <span class="tag">Claude</span>
-              <span class="tag">Antigravity</span>
-              <span class="tag">v0</span>
-              <span class="tag">Fly.io</span>
-              <span class="tag">Supabase</span>
-            </div>
-          </Widget>
-
-          <Widget title="Industry Experience" colSpan={2}>
-            <div class="skill-tags">
-              <span class="tag">EdTech</span>
-              <span class="tag">FinTech</span>
-              <span class="tag">Apps</span>
-              <span class="tag">Agency work</span>
-              <span class="tag">Saas</span>
-            </div>
-          </Widget>
-        </div>
-      </section>
-
-      <footer class="footer">
-        <p>&copy; {new Date().getFullYear()} Luigi Di Muzio</p>
+      <!-- Footer / Contact -->
+      <footer class="card-footer">
+        <nav class="contact-links" aria-label="Contact links">
+          <a href="mailto:luigi@dimuz.io" class="contact-link">Email</a>
+          <a
+            href="https://linkedin.com/in/dimuz"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-link"
+          >
+            LinkedIn
+          </a>
+        </nav>
+        <span class="copyright">&copy; {new Date().getFullYear()}</span>
       </footer>
-    </main>
-  </div>
+    </div>
+  </main>
 </MainLayout>
+
+<style>
+  .card-page {
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3.5rem 1.5rem;
+  }
+
+  .card-container {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+  }
+
+  /* ─── Header ─── */
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .identity {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    background: #fbbf24;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .avatar-img {
+    width: 110%;
+    height: auto;
+    transform: translateY(2px);
+  }
+
+  .name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  /* ─── Projects ─── */
+  .projects {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .section-title {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-tertiary);
+  }
+
+  .project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .project-row {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.75rem;
+    margin: 0 -0.75rem;
+    border-radius: 12px;
+    transition: background-color 0.2s ease;
+  }
+
+  .project-row--link:hover {
+    background: var(--social-bg);
+  }
+
+  .project-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .project-icon--flush img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .project-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .project-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .project-name {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .project-meta {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+  }
+
+  .project-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+    margin-top: 0.1rem;
+  }
+
+  .project-arrow {
+    color: var(--text-tertiary);
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  .project-row--link:hover .project-arrow {
+    color: var(--text);
+    transform: translate(2px, -2px);
+  }
+
+  /* ─── Footer ─── */
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .contact-link {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    transition: color 0.18s ease;
+  }
+
+  .contact-link:hover {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--border-hover);
+  }
+
+  .copyright {
+    font-size: 0.78rem;
+    color: var(--text-tertiary);
+  }
+
+  @media (max-width: 480px) {
+    .card-page {
+      align-items: flex-start;
+      padding: 2.5rem 1.25rem;
+    }
+
+    .card-header {
+      flex-wrap: wrap;
+    }
+  }
+</style>
